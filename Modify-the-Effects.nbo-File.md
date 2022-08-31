@@ -1,9 +1,14 @@
 ## What is NBO and how does it work
 
-.nbo files are made to serialize and deserialize objects which stand in relation to each other.
+NBO files are made to serialize and deserialize objects which stand in relation to each other.
 It is pretty similar to JSON and NBT and stands, almost like NBT, for "Named Binary Objects".
 
 ```
+<include "some_other_file.nbo">
+<with Effect as de.cubbossa.effects.EffectPlayer>
+<with Particle as de.cubbossa.effects.ParticlePlayer>
+<with Sound as de.cubbossa.effects.SoundPlayer>
+
 sound := Sound{
   sound: "minecraft:entity.firework_rocket.blast", 
   volume: 1f, 
@@ -11,19 +16,20 @@ sound := Sound{
 }
 
 effect := Effect{
-    particles: [...]
-    sounds: [
+    dalay_0: [...]
+    delay_20: [
       &sound, # <---- reference to previously declared sound object
       Sound{sound: "minecraft:entity.firework_rocket.blast", volume: 0.5f, pitch: 1.4f}
     ]
 }
 ```
 
-The structure of the file divides into includes, imports and objects. It is important to keep in mind, that the files are interpreted and read from top to bottom. It is not possible to access an object, that has not yet been declared.
+The structure of the file divides into includes, imports and objects. You can imagine it to be a table of objects, each object with its corresponding key. If an object can be made out of other objects, like in the example above, you can reference the object and insert it by using the '&' symbol and the key of the previously declared object.
+Keep in mind, that the file will be read from top to bottom, you can therefore never reference an object that has not yet been declared or included from another file.
 
-Includes are references to other files, which are loaded first and whose results are therefore loaded. This means, you can reference any object, that you declared in an included file. This also accounts for imports. You can move all your imports to an imports.nbo file and start each other file with `<includes imports.nbo>`.
+Includes are references to other files, which are loaded first and whose results are then stored in the 'table' mentioned earlier. This means, you can reference any object that you declared in an included file. This also accounts for imports. You can move all your imports to an imports.nbo file and start every other file with `<includes "imports.nbo">`.
 
-Imports are formatted like here: `<with someShortName as some.pretty.long.package.and.class.name>`.
+Imports are formatted like in this example: `<with SomeShortName as some.pretty.long.package.and.class.name>`.
 It can be understood as an alias. As you can see in the example above, Sound Objects are declared with `Sound{attributes...}`. To make sure, that the applications can interpret the sound as an actual code object, you have to tell it which Sound is meant. This has to be done with an import.
 
 ## Which objects are possible?
@@ -32,7 +38,7 @@ In context of this plugin, the following imports are valid, where the alias afte
 ```
 <with ActionBar as de.cubbossa.pathfinder.serializedeffects.effects.ActionBarPlayer>
 <with Cooldown as de.cubbossa.pathfinder.serializedeffects.effects.Cooldown>
-<with EffectPlayer as de.cubbossa.pathfinder.serializedeffects.effects.EffectPlayer>
+<with Effect as de.cubbossa.pathfinder.serializedeffects.effects.EffectPlayer>
 <with Message as de.cubbossa.pathfinder.serializedeffects.effects.MessagePlayer>
 <with ParticleLine as de.cubbossa.pathfinder.serializedeffects.effects.ParticleLinePlayer>
 <with Particle as de.cubbossa.pathfinder.serializedeffects.effects.ParticlePlayer>
@@ -47,9 +53,37 @@ Each of these objects plays an effect to a player. For example, the Message obje
 
 Here are all types of effect players with their parameters explained:
 
-Type | Example
---- | ---
-x | y
+<table>
+<tr> <td>Type</td> <td>Example</td> <td>Description</td></tr>
+<tr> <td>ActionBar</td> <td>
+
+```
+ActionBarPlayer {
+  text: '<red>Some <msg:example></red>'
+}
+```
+</td> <td>Plays an action bar with the provided text. All minimessage tags are possible, as well as the message tags from the language files.</td></tr>
+<tr> <td>Cooldown</td> <td>
+
+```
+Coolown {
+  ticks: 10
+}
+```
+</td> <td>Sets a cooldown for the parent effect, so that the next call on the effect will only appear after x ticks have passed.</td>
+</tr>
+<tr> <td>Effect</td> <td>
+
+```
+Effect {
+  delay_0: [ &soundEffect, &cooldown, ActionBar {text: 'example'}]
+  delay_10: &otherSoundEffect, &particleEffect
+}
+```
+</td> <td>Combines multiple effects with delay if required. Name each attribute 'delay_' + ticks to wait and then add all the required effects to the list.</td>
+</tr>
+</table>
+
 
 ## And now?
 
