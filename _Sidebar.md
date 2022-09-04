@@ -1,8 +1,8 @@
 ### Server Administration
 #### Getting started
-» Roadmaps
-» Nodegroups
-» Path Visualizers
+- Roadmaps
+- Nodegroups
+- Path Visualizers
 
 #### Configuration
 » Effects
