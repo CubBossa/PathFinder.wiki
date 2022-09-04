@@ -10,6 +10,7 @@
 
 ### Developer API
 - Setup
+- [Dependencies](Dependencies)
 - Basic Methods
 - Addons
   - Custom Node Types
