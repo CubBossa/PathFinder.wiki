@@ -5,7 +5,7 @@
   - Path Visualizers
 - Configuration
   - translations
-  - effects.nbo
+  - [effects.nbo](effects.nbo)
   - config.yml
 
 ### Developer API
