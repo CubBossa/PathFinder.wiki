@@ -11,7 +11,8 @@
 ### Developer API
 - Setup
 - Basic Methods
-- Custom Node Types
-- Custom Visualizers
-- Custom Messages
+- Addons
+  - Custom Node Types
+  - Custom Visualizers
+ - Custom Messages
 - Handling roadmaps at runtime only
